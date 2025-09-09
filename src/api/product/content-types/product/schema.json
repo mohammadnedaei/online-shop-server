@@ -1,0 +1,143 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "Product master data"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "short_description": {
+      "type": "text",
+      "maxLength": 255
+    },
+    "long_description": {
+      "type": "richtext"
+    },
+    "highlights": {
+      "type": "json"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["draft", "active", "inactive", "archived"],
+      "default": "draft",
+      "required": true
+    },
+    "visibility": {
+      "type": "json"
+    },
+    "is_virtual": {
+      "type": "boolean",
+      "default": false
+    },
+    "brand": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "json"
+    },
+    "seo": {
+      "type": "json"
+    },
+    "external_ids": {
+      "type": "json"
+    },
+    "attributes_schema": {
+      "type": "json"
+    },
+    "metadata": {
+      "type": "json"
+    },
+    "revision": {
+      "type": "integer",
+      "default": 1
+    },
+    "score_metrics": {
+      "type": "json"
+    },
+    "variants": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-variant.product-variant",
+      "mappedBy": "product"
+    },
+    "media": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-media.product-media",
+      "mappedBy": "product"
+    },
+    "reviews": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-review.product-review",
+      "mappedBy": "product"
+    },
+    "questions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-question.product-question",
+      "mappedBy": "product"
+    },
+    "attribute_values": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-attribute-value.product-attribute-value",
+      "mappedBy": "product"
+    },
+    "bundle_components": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-bundle.product-bundle",
+      "mappedBy": "bundle"
+    },
+    "relations_from": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-relation.product-relation",
+      "mappedBy": "product"
+    },
+    "relations_to": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-relation.product-relation",
+      "mappedBy": "related_product"
+    },
+    "external_listings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::external-listing.external-listing",
+      "mappedBy": "product"
+    },
+    "categories": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product-category.product-category",
+      "inversedBy": "products"
+    },
+    "specifications": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.specifications"
+    },
+    "shipping_info": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.shipping-info"
+    }
+  }
+}

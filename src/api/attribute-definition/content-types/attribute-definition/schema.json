@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "attribute_definitions",
+  "info": {
+    "singularName": "attribute-definition",
+    "pluralName": "attribute-definitions",
+    "displayName": "Attribute Definition",
+    "description": "Product attribute definitions"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "display_name": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["string", "number", "boolean", "select", "multi-select", "date", "color"],
+      "required": true
+    },
+    "options": {
+      "type": "json"
+    },
+    "searchable": {
+      "type": "boolean",
+      "default": false
+    },
+    "facetable": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "position": {
+      "type": "integer",
+      "default": 0
+    },
+    "unit": {
+      "type": "string"
+    },
+    "validation_rules": {
+      "type": "json"
+    },
+    "attribute_values": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-attribute-value.product-attribute-value",
+      "mappedBy": "attribute"
+    }
+  }
+}

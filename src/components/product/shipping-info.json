@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_product_shipping_info",
+  "info": {
+    "displayName": "Shipping Information",
+    "icon": "truck"
+  },
+  "options": {},
+  "attributes": {
+    "weight": {
+      "type": "decimal"
+    },
+    "dimensions": {
+      "type": "json"
+    },
+    "shipping_class": {
+      "type": "string"
+    },
+    "free_shipping": {
+      "type": "boolean",
+      "default": false
+    },
+    "shipping_cost": {
+      "type": "decimal"
+    },
+    "handling_time": {
+      "type": "string"
+    },
+    "restricted_countries": {
+      "type": "json"
+    }
+  }
+}

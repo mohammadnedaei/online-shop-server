@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_prices",
+  "info": {
+    "singularName": "product-price",
+    "pluralName": "product-prices",
+    "displayName": "Product Price",
+    "description": "Product pricing data"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "currency": {
+      "type": "string",
+      "required": true,
+      "maxLength": 3,
+      "minLength": 3
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["base", "sale", "promo", "channel_override"],
+      "default": "base",
+      "required": true
+    },
+    "starts_at": {
+      "type": "datetime"
+    },
+    "ends_at": {
+      "type": "datetime"
+    },
+    "source": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-variant.product-variant",
+      "inversedBy": "prices"
+    }
+  }
+}

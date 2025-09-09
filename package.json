@@ -10,6 +10,9 @@
     "dev": "strapi develop",
     "develop": "strapi develop",
     "seed:example": "node ./scripts/seed.js",
+    "seed:products": "npx tsx ./scripts/new_seed.ts",
+    "seed:simple": "npx tsx ./scripts/simple_seed.ts",
+    "clear:products": "npx tsx ./scripts/clear_product_data.ts",
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
@@ -17,8 +20,10 @@
   },
   "dependencies": {
     "@strapi/plugin-cloud": "5.23.3",
+    "@strapi/plugin-documentation": "^5.23.3",
     "@strapi/plugin-users-permissions": "5.23.3",
     "@strapi/strapi": "5.23.3",
+    "better-sqlite3": "^12.2.0",
     "fs-extra": "^10.0.0",
     "mime-types": "^2.1.27",
     "pg": "8.8.0",
@@ -31,6 +36,7 @@
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "tsx": "^4.7.0",
     "typescript": "^5"
   },
   "engines": {

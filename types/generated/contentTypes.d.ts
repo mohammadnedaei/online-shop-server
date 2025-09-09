@@ -442,6 +442,54 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAttributeDefinitionAttributeDefinition
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'attribute_definitions';
+  info: {
+    description: 'Product attribute definitions';
+    displayName: 'Attribute Definition';
+    pluralName: 'attribute-definitions';
+    singularName: 'attribute-definition';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    attribute_values: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-attribute-value.product-attribute-value'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    display_name: Schema.Attribute.String & Schema.Attribute.Required;
+    facetable: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::attribute-definition.attribute-definition'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    options: Schema.Attribute.JSON;
+    position: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    publishedAt: Schema.Attribute.DateTime;
+    required: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    searchable: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    type: Schema.Attribute.Enumeration<
+      ['string', 'number', 'boolean', 'select', 'multi-select', 'date', 'color']
+    > &
+      Schema.Attribute.Required;
+    unit: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    validation_rules: Schema.Attribute.JSON;
+  };
+}
+
 export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
   collectionName: 'authors';
   info: {
@@ -506,6 +554,54 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiExternalListingExternalListing
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'external_listings';
+  info: {
+    description: 'External marketplace listings';
+    displayName: 'External Listing';
+    pluralName: 'external-listings';
+    singularName: 'external-listing';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    errors: Schema.Attribute.JSON;
+    external_id: Schema.Attribute.String & Schema.Attribute.Required;
+    external_url: Schema.Attribute.String;
+    last_sync_at: Schema.Attribute.DateTime;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::external-listing.external-listing'
+    > &
+      Schema.Attribute.Private;
+    mapping_config: Schema.Attribute.JSON;
+    marketplace: Schema.Attribute.Enumeration<
+      ['amazon', 'ebay', 'etsy', 'shopify', 'woocommerce', 'magento', 'other']
+    > &
+      Schema.Attribute.Required;
+    product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    sync_frequency: Schema.Attribute.Enumeration<
+      ['manual', 'hourly', 'daily', 'weekly']
+    > &
+      Schema.Attribute.DefaultTo<'manual'>;
+    sync_status: Schema.Attribute.Enumeration<
+      ['pending', 'synced', 'error', 'disabled']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pending'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -535,6 +631,656 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiInventoryLevelInventoryLevel
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'inventory_levels';
+  info: {
+    description: 'Product inventory management';
+    displayName: 'Inventory Level';
+    pluralName: 'inventory-levels';
+    singularName: 'inventory-level';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    allocated: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<0>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    incoming: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    last_reconciled_at: Schema.Attribute.DateTime;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::inventory-level.inventory-level'
+    > &
+      Schema.Attribute.Private;
+    on_hand: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<0>;
+    publishedAt: Schema.Attribute.DateTime;
+    safety_stock: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    variant: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-variant.product-variant'
+    >;
+    warehouse_id: Schema.Attribute.String;
+  };
+}
+
+export interface ApiProductAttributeValueProductAttributeValue
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_attribute_values';
+  info: {
+    description: 'Product attribute values';
+    displayName: 'Product Attribute Value';
+    pluralName: 'product-attribute-values';
+    singularName: 'product-attribute-value';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    attribute: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::attribute-definition.attribute-definition'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-attribute-value.product-attribute-value'
+    > &
+      Schema.Attribute.Private;
+    product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    value: Schema.Attribute.JSON & Schema.Attribute.Required;
+  };
+}
+
+export interface ApiProductBundleProductBundle
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_bundles';
+  info: {
+    description: 'Product bundle components';
+    displayName: 'Product Bundle';
+    pluralName: 'product-bundles';
+    singularName: 'product-bundle';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    bundle: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
+    component_product: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product.product'
+    >;
+    component_variant: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-variant.product-variant'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    discount_amount: Schema.Attribute.Decimal;
+    discount_type: Schema.Attribute.Enumeration<['percentage', 'fixed_amount']>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-bundle.product-bundle'
+    > &
+      Schema.Attribute.Private;
+    pricing_mode: Schema.Attribute.Enumeration<['sum', 'fixed', 'discount']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'sum'>;
+    publishedAt: Schema.Attribute.DateTime;
+    quantity: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProductCategoryProductCategory
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_categories';
+  info: {
+    description: 'Product categorization';
+    displayName: 'Product Category';
+    pluralName: 'product-categories';
+    singularName: 'product-category';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-category.product-category'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.RichText;
+    image: Schema.Attribute.Media<'images'>;
+    is_active: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-category.product-category'
+    > &
+      Schema.Attribute.Private;
+    metadata: Schema.Attribute.JSON;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-category.product-category'
+    >;
+    position: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    products: Schema.Attribute.Relation<'manyToMany', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.JSON;
+    slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProductDownloadProductDownload
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_downloads';
+  info: {
+    description: 'Digital product downloads';
+    displayName: 'Product Download';
+    pluralName: 'product-downloads';
+    singularName: 'product-download';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    download_file: Schema.Attribute.Media<'files'>;
+    expiration: Schema.Attribute.DateTime;
+    file_key: Schema.Attribute.String & Schema.Attribute.Required;
+    file_name: Schema.Attribute.String & Schema.Attribute.Required;
+    file_size: Schema.Attribute.BigInteger;
+    is_active: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    issued_keys: Schema.Attribute.JSON;
+    license_template: Schema.Attribute.RichText;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-download.product-download'
+    > &
+      Schema.Attribute.Private;
+    max_downloads: Schema.Attribute.Integer;
+    mime_type: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    variant: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-variant.product-variant'
+    >;
+  };
+}
+
+export interface ApiProductMediaProductMedia
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_media';
+  info: {
+    description: 'Product images and media';
+    displayName: 'Product Media';
+    pluralName: 'product-medias';
+    singularName: 'product-media';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    alt_text: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    file_key: Schema.Attribute.String;
+    focal_point: Schema.Attribute.JSON;
+    is_primary: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-media.product-media'
+    > &
+      Schema.Attribute.Private;
+    media: Schema.Attribute.Media<'images' | 'videos'>;
+    meta: Schema.Attribute.JSON;
+    position: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    url: Schema.Attribute.String;
+    variant: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-variant.product-variant'
+    >;
+  };
+}
+
+export interface ApiProductPriceProductPrice
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_prices';
+  info: {
+    description: 'Product pricing data';
+    displayName: 'Product Price';
+    pluralName: 'product-prices';
+    singularName: 'product-price';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    amount: Schema.Attribute.Decimal & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    currency: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3;
+        minLength: 3;
+      }>;
+    ends_at: Schema.Attribute.DateTime;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-price.product-price'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    source: Schema.Attribute.String;
+    starts_at: Schema.Attribute.DateTime;
+    type: Schema.Attribute.Enumeration<
+      ['base', 'sale', 'promo', 'channel_override']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'base'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    variant: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-variant.product-variant'
+    >;
+  };
+}
+
+export interface ApiProductQuestionProductQuestion
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_questions';
+  info: {
+    description: 'Product questions and answers';
+    displayName: 'Product Question';
+    pluralName: 'product-questions';
+    singularName: 'product-question';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    accepted_answer: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::product-question.product-question'
+    >;
+    answer_count: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    answers: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-question.product-question'
+    >;
+    author_email: Schema.Attribute.Email;
+    author_id: Schema.Attribute.String;
+    author_name: Schema.Attribute.String;
+    body: Schema.Attribute.RichText & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    helpful_count: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    is_answered: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-question.product-question'
+    > &
+      Schema.Attribute.Private;
+    moderation_notes: Schema.Attribute.Text;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-question.product-question'
+    >;
+    product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    reports: Schema.Attribute.JSON;
+    status: Schema.Attribute.Enumeration<
+      ['pending', 'approved', 'rejected', 'flagged']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pending'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProductRelationProductRelation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_relations';
+  info: {
+    description: 'Product relationships';
+    displayName: 'Product Relation';
+    pluralName: 'product-relations';
+    singularName: 'product-relation';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-relation.product-relation'
+    > &
+      Schema.Attribute.Private;
+    position: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    related_product: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product.product'
+    >;
+    relation_type: Schema.Attribute.Enumeration<
+      ['upsell', 'cross', 'similar', 'alternative', 'accessory']
+    > &
+      Schema.Attribute.Required;
+    strength: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 1;
+          min: 0;
+        },
+        number
+      >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProductReviewProductReview
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_reviews';
+  info: {
+    description: 'Product reviews and ratings';
+    displayName: 'Product Review';
+    pluralName: 'product-reviews';
+    singularName: 'product-review';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    author_email: Schema.Attribute.Email;
+    author_id: Schema.Attribute.String;
+    author_name: Schema.Attribute.String;
+    body: Schema.Attribute.RichText;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    helpful_count: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-review.product-review'
+    > &
+      Schema.Attribute.Private;
+    moderation_notes: Schema.Attribute.Text;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-review.product-review'
+    >;
+    product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    rating: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 1;
+        },
+        number
+      >;
+    replies: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-review.product-review'
+    >;
+    reports: Schema.Attribute.JSON;
+    status: Schema.Attribute.Enumeration<
+      ['pending', 'approved', 'rejected', 'flagged']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pending'>;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    variant: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-variant.product-variant'
+    >;
+    verified_purchase: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface ApiProductVariantProductVariant
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_variants';
+  info: {
+    description: 'SKU level product data';
+    displayName: 'Product Variant';
+    pluralName: 'product-variants';
+    singularName: 'product-variant';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    attributes: Schema.Attribute.JSON;
+    barcode: Schema.Attribute.String;
+    bundle_components: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-bundle.product-bundle'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    currency: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3;
+        minLength: 3;
+      }> &
+      Schema.Attribute.DefaultTo<'USD'>;
+    dimensions: Schema.Attribute.JSON;
+    downloads: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-download.product-download'
+    >;
+    image_ids: Schema.Attribute.JSON;
+    inventory_levels: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::inventory-level.inventory-level'
+    >;
+    is_active: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    is_backorderable: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    list_price: Schema.Attribute.Decimal;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-variant.product-variant'
+    > &
+      Schema.Attribute.Private;
+    media: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-media.product-media'
+    >;
+    price: Schema.Attribute.Decimal & Schema.Attribute.Required;
+    prices: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-price.product-price'
+    >;
+    product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
+    publishedAt: Schema.Attribute.DateTime;
+    reviews: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-review.product-review'
+    >;
+    serializable: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    shipping_class: Schema.Attribute.String;
+    sku: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    stock_policy: Schema.Attribute.Enumeration<['track', 'no_track', 'deny']> &
+      Schema.Attribute.DefaultTo<'track'>;
+    tax_class: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    weight: Schema.Attribute.Decimal;
+  };
+}
+
+export interface ApiProductProduct extends Struct.CollectionTypeSchema {
+  collectionName: 'products';
+  info: {
+    description: 'Product master data';
+    displayName: 'Product';
+    pluralName: 'products';
+    singularName: 'product';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    attribute_values: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-attribute-value.product-attribute-value'
+    >;
+    attributes_schema: Schema.Attribute.JSON;
+    brand: Schema.Attribute.String;
+    bundle_components: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-bundle.product-bundle'
+    >;
+    categories: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::product-category.product-category'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    external_ids: Schema.Attribute.JSON;
+    external_listings: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::external-listing.external-listing'
+    >;
+    highlights: Schema.Attribute.JSON;
+    is_virtual: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product.product'
+    > &
+      Schema.Attribute.Private;
+    long_description: Schema.Attribute.RichText;
+    media: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-media.product-media'
+    >;
+    metadata: Schema.Attribute.JSON;
+    publishedAt: Schema.Attribute.DateTime;
+    questions: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-question.product-question'
+    >;
+    relations_from: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-relation.product-relation'
+    >;
+    relations_to: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-relation.product-relation'
+    >;
+    reviews: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-review.product-review'
+    >;
+    revision: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<1>;
+    score_metrics: Schema.Attribute.JSON;
+    seo: Schema.Attribute.JSON;
+    shipping_info: Schema.Attribute.Component<'product.shipping-info', false>;
+    short_description: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+      }>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    specifications: Schema.Attribute.Component<'product.specifications', true>;
+    status: Schema.Attribute.Enumeration<
+      ['draft', 'active', 'inactive', 'archived']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'draft'>;
+    tags: Schema.Attribute.JSON;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    variants: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-variant.product-variant'
+    >;
+    visibility: Schema.Attribute.JSON;
   };
 }
 
@@ -1049,9 +1795,23 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::about.about': ApiAboutAbout;
       'api::article.article': ApiArticleArticle;
+      'api::attribute-definition.attribute-definition': ApiAttributeDefinitionAttributeDefinition;
       'api::author.author': ApiAuthorAuthor;
       'api::category.category': ApiCategoryCategory;
+      'api::external-listing.external-listing': ApiExternalListingExternalListing;
       'api::global.global': ApiGlobalGlobal;
+      'api::inventory-level.inventory-level': ApiInventoryLevelInventoryLevel;
+      'api::product-attribute-value.product-attribute-value': ApiProductAttributeValueProductAttributeValue;
+      'api::product-bundle.product-bundle': ApiProductBundleProductBundle;
+      'api::product-category.product-category': ApiProductCategoryProductCategory;
+      'api::product-download.product-download': ApiProductDownloadProductDownload;
+      'api::product-media.product-media': ApiProductMediaProductMedia;
+      'api::product-price.product-price': ApiProductPriceProductPrice;
+      'api::product-question.product-question': ApiProductQuestionProductQuestion;
+      'api::product-relation.product-relation': ApiProductRelationProductRelation;
+      'api::product-review.product-review': ApiProductReviewProductReview;
+      'api::product-variant.product-variant': ApiProductVariantProductVariant;
+      'api::product.product': ApiProductProduct;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

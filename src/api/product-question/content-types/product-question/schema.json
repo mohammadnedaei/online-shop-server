@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_questions",
+  "info": {
+    "singularName": "product-question",
+    "pluralName": "product-questions",
+    "displayName": "Product Question",
+    "description": "Product questions and answers"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "approved", "rejected", "flagged"],
+      "default": "pending",
+      "required": true
+    },
+    "is_answered": {
+      "type": "boolean",
+      "default": false
+    },
+    "answer_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "helpful_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "reports": {
+      "type": "json"
+    },
+    "moderation_notes": {
+      "type": "text"
+    },
+    "author_id": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "author_email": {
+      "type": "email"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "questions"
+    },
+    "accepted_answer": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product-question.product-question"
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-question.product-question",
+      "inversedBy": "answers"
+    },
+    "answers": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product-question.product-question",
+      "mappedBy": "parent"
+    }
+  }
+}

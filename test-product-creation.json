@@ -1,0 +1,71 @@
+{
+  "data": {
+    "title": "Smart Air Quality Monitor",
+    "slug": "smart-air-quality-monitor",
+    "short_description": "Track indoor air quality with real-time data and alerts.",
+    "long_description": "This compact device uses a Raspberry Pi and environmental sensors to monitor PM2.5, CO2, temperature, and humidity. It connects via Wi-Fi and sends alerts to your phone when air quality drops. Ideal for homes, offices, and classrooms.",
+    "highlights": ["Real-time dashboard", "mobile alerts", "customizable thresholds", "open-source firmware"],
+    "status": "draft",
+    "visibility": {
+      "public": true,
+      "search_visible": true
+    },
+    "is_virtual": false,
+    "brand": "EnviroPi",
+    "tags": ["air quality", "smart home", "Raspberry Pi", "IoT"],
+    "seo": {
+      "title": "Smart Air Quality Monitor - EnviroPi",
+      "description": "Track indoor air quality with real-time data and alerts",
+      "keywords": "smart air monitor, raspberry pi air sensor, indoor air quality tracker"
+    },
+    "external_ids": {
+      "sku": "ENV-PI-2025",
+      "manufacturer_code": "EP-AQ-001"
+    },
+    "attributes_schema": {
+      "sensor_type": "BME680",
+      "connectivity": "Wi-Fi",
+      "power": "USB-C"
+    },
+    "metadata": {
+      "created_by": "ehsan",
+      "last_updated": "2025-09-08",
+      "department": "IoT Products"
+    },
+    "revision": 1,
+    "score_metrics": {
+      "accuracy": 95,
+      "uptime": 99.9,
+      "user_rating": 4.5
+    },
+    "specifications": [
+      {
+        "name": "PM2.5 Detection",
+        "value": "Yes",
+        "unit": "",
+        "category": "Sensors"
+      },
+      {
+        "name": "Power Supply",
+        "value": "5",
+        "unit": "V",
+        "category": "Hardware"
+      },
+      {
+        "name": "Dimensions",
+        "value": "10x6x3",
+        "unit": "cm",
+        "category": "Physical"
+      }
+    ],
+    "shipping_info": {
+      "weight": 0.3,
+      "dimensions": "10x6x3 cm",
+      "shipping_class": "standard",
+      "free_shipping": false,
+      "shipping_cost": 5,
+      "handling_time": "2 business days",
+      "restricted_countries": ["North Korea", "Iran"]
+    }
+  }
+}

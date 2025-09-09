@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_attribute_values",
+  "info": {
+    "singularName": "product-attribute-value",
+    "pluralName": "product-attribute-values",
+    "displayName": "Product Attribute Value",
+    "description": "Product attribute values"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "value": {
+      "type": "json",
+      "required": true
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "attribute_values"
+    },
+    "attribute": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::attribute-definition.attribute-definition",
+      "inversedBy": "attribute_values"
+    }
+  }
+}

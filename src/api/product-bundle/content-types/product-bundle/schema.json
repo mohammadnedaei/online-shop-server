@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_bundles",
+  "info": {
+    "singularName": "product-bundle",
+    "pluralName": "product-bundles",
+    "displayName": "Product Bundle",
+    "description": "Product bundle components"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "pricing_mode": {
+      "type": "enumeration",
+      "enum": ["sum", "fixed", "discount"],
+      "default": "sum",
+      "required": true
+    },
+    "discount_amount": {
+      "type": "decimal"
+    },
+    "discount_type": {
+      "type": "enumeration",
+      "enum": ["percentage", "fixed_amount"]
+    },
+    "bundle": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "bundle_components"
+    },
+    "component_product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product"
+    },
+    "component_variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-variant.product-variant",
+      "inversedBy": "bundle_components"
+    }
+  }
+}

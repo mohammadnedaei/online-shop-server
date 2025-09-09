@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "inventory_levels",
+  "info": {
+    "singularName": "inventory-level",
+    "pluralName": "inventory-levels",
+    "displayName": "Inventory Level",
+    "description": "Product inventory management"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "on_hand": {
+      "type": "integer",
+      "default": 0,
+      "required": true
+    },
+    "allocated": {
+      "type": "integer",
+      "default": 0,
+      "required": true
+    },
+    "incoming": {
+      "type": "integer",
+      "default": 0
+    },
+    "safety_stock": {
+      "type": "integer",
+      "default": 0
+    },
+    "last_reconciled_at": {
+      "type": "datetime"
+    },
+    "warehouse_id": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-variant.product-variant",
+      "inversedBy": "inventory_levels"
+    }
+  }
+}

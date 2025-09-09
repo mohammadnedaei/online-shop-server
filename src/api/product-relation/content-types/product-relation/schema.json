@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_relations",
+  "info": {
+    "singularName": "product-relation",
+    "pluralName": "product-relations",
+    "displayName": "Product Relation",
+    "description": "Product relationships"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "relation_type": {
+      "type": "enumeration",
+      "enum": ["upsell", "cross", "similar", "alternative", "accessory"],
+      "required": true
+    },
+    "position": {
+      "type": "integer",
+      "default": 0
+    },
+    "strength": {
+      "type": "decimal",
+      "min": 0,
+      "max": 1
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "relations_from"
+    },
+    "related_product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "relations_to"
+    }
+  }
+}

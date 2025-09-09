@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_downloads",
+  "info": {
+    "singularName": "product-download",
+    "pluralName": "product-downloads",
+    "displayName": "Product Download",
+    "description": "Digital product downloads"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "file_key": {
+      "type": "string",
+      "required": true
+    },
+    "file_name": {
+      "type": "string",
+      "required": true
+    },
+    "file_size": {
+      "type": "biginteger"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "max_downloads": {
+      "type": "integer"
+    },
+    "expiration": {
+      "type": "datetime"
+    },
+    "license_template": {
+      "type": "richtext"
+    },
+    "issued_keys": {
+      "type": "json"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "download_file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
+    },
+    "variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-variant.product-variant",
+      "inversedBy": "downloads"
+    }
+  }
+}

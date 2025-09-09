@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "external_listings",
+  "info": {
+    "singularName": "external-listing",
+    "pluralName": "external-listings",
+    "displayName": "External Listing",
+    "description": "External marketplace listings"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "marketplace": {
+      "type": "enumeration",
+      "enum": ["amazon", "ebay", "etsy", "shopify", "woocommerce", "magento", "other"],
+      "required": true
+    },
+    "external_id": {
+      "type": "string",
+      "required": true
+    },
+    "sync_status": {
+      "type": "enumeration",
+      "enum": ["pending", "synced", "error", "disabled"],
+      "default": "pending",
+      "required": true
+    },
+    "last_sync_at": {
+      "type": "datetime"
+    },
+    "sync_frequency": {
+      "type": "enumeration",
+      "enum": ["manual", "hourly", "daily", "weekly"],
+      "default": "manual"
+    },
+    "errors": {
+      "type": "json"
+    },
+    "mapping_config": {
+      "type": "json"
+    },
+    "external_url": {
+      "type": "string"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "external_listings"
+    }
+  }
+}

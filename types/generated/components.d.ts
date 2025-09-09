@@ -1,5 +1,36 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface ProductShippingInfo extends Struct.ComponentSchema {
+  collectionName: 'components_product_shipping_info';
+  info: {
+    displayName: 'Shipping Information';
+    icon: 'truck';
+  };
+  attributes: {
+    dimensions: Schema.Attribute.JSON;
+    free_shipping: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    handling_time: Schema.Attribute.String;
+    restricted_countries: Schema.Attribute.JSON;
+    shipping_class: Schema.Attribute.String;
+    shipping_cost: Schema.Attribute.Decimal;
+    weight: Schema.Attribute.Decimal;
+  };
+}
+
+export interface ProductSpecifications extends Struct.ComponentSchema {
+  collectionName: 'components_product_specifications';
+  info: {
+    displayName: 'Product Specifications';
+    icon: 'list';
+  };
+  attributes: {
+    category: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    unit: Schema.Attribute.String;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedMedia extends Struct.ComponentSchema {
   collectionName: 'components_shared_media';
   info: {
@@ -65,6 +96,8 @@ export interface SharedSlider extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'product.shipping-info': ProductShippingInfo;
+      'product.specifications': ProductSpecifications;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;

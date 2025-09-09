@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_media",
+  "info": {
+    "singularName": "product-media",
+    "pluralName": "product-medias",
+    "displayName": "Product Media",
+    "description": "Product images and media"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "file_key": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "alt_text": {
+      "type": "string"
+    },
+    "position": {
+      "type": "integer",
+      "default": 0
+    },
+    "meta": {
+      "type": "json"
+    },
+    "focal_point": {
+      "type": "json"
+    },
+    "is_primary": {
+      "type": "boolean",
+      "default": false
+    },
+    "media": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "videos"]
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "media"
+    },
+    "variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-variant.product-variant",
+      "inversedBy": "media"
+    }
+  }
+}
