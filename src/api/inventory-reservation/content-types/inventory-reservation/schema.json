@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "inventory_reservations",
+  "info": {
+    "singularName": "inventory-reservation",
+    "pluralName": "inventory-reservations",
+    "displayName": "Inventory Reservation",
+    "description": "Temporary inventory reservations for cart items"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "reservation_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "cart": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::cart.cart",
+      "inversedBy": "reservations"
+    },
+    "variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-variant.product-variant"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["active", "released", "confirmed"],
+      "default": "active",
+      "required": true
+    },
+    "expires_at": {
+      "type": "datetime",
+      "required": true
+    },
+    "metadata": {
+      "type": "json"
+    }
+  }
+}

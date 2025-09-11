@@ -760,8 +760,11 @@ async function setProductPermissions(strapi: Strapi) {
     'attribute-definition': ['find', 'findOne'],
     'product-attribute-value': ['find', 'findOne'],
     'product-media': ['find', 'findOne'],
-    'inventory-level': ['find'],
-    'product-price': ['find', 'findOne']
+    'inventory-level': ['find', 'findOne'],
+    'product-price': ['find', 'findOne'],
+    'cart': ['find', 'findOne', 'create', 'update'],
+    'cart-item': ['find', 'findOne', 'create', 'update', 'delete'],
+    'inventory-reservation': ['find', 'findOne']
   };
 
   const permissionsToCreate = [];

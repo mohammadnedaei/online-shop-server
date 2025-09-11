@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "carts",
+  "info": {
+    "singularName": "cart",
+    "pluralName": "carts",
+    "displayName": "Cart",
+    "description": "Shopping cart for users and guests"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "owner_id": {
+      "type": "string",
+      "required": false
+    },
+    "session_id": {
+      "type": "string",
+      "required": false
+    },
+    "currency": {
+      "type": "string",
+      "required": true,
+      "maxLength": 3,
+      "minLength": 3
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["active", "checked_out", "abandoned"],
+      "default": "active",
+      "required": true
+    },
+    "metadata": {
+      "type": "json"
+    },
+    "coupon_codes": {
+      "type": "json"
+    },
+    "totals": {
+      "type": "json"
+    },
+    "expires_at": {
+      "type": "datetime"
+    },
+    "items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::cart-item.cart-item",
+      "mappedBy": "cart"
+    },
+    "reservations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::inventory-reservation.inventory-reservation",
+      "mappedBy": "cart"
+    }
+  }
+}

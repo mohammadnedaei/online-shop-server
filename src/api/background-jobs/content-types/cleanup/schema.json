@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cleanup_tasks",
+  "info": {
+    "singularName": "cleanup",
+    "pluralName": "cleanups",
+    "displayName": "Cleanup Task",
+    "description": "Background cleanup task tracking"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "task_name": {
+      "type": "string",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "running", "completed", "failed"],
+      "default": "pending",
+      "required": true
+    },
+    "started_at": {
+      "type": "datetime"
+    },
+    "completed_at": {
+      "type": "datetime"
+    },
+    "result": {
+      "type": "json"
+    },
+    "error_message": {
+      "type": "text"
+    }
+  }
+}
