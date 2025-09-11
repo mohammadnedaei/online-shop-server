@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payment_methods",
+  "info": {
+    "singularName": "payment-method",
+    "pluralName": "payment-methods",
+    "displayName": "Payment Method",
+    "description": "Local registry of Stripe PaymentMethod tokens for saved cards"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "buyer_id": {
+      "type": "string",
+      "required": false
+    },
+    "stripe_customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::stripe-customer.stripe-customer",
+      "inversedBy": "payment_methods"
+    },
+    "stripe_payment_method_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "type": {
+      "type": "string"
+    },
+    "card_brand": {
+      "type": "string"
+    },
+    "card_last4": {
+      "type": "string"
+    },
+    "card_exp_month": {
+      "type": "integer"
+    },
+    "card_exp_year": {
+      "type": "integer"
+    },
+    "billing_details": {
+      "type": "json"
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

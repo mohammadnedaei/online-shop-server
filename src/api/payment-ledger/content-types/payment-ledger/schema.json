@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payment_ledger",
+  "info": {
+    "singularName": "payment-ledger",
+    "pluralName": "payment-ledgers",
+    "displayName": "Payment Ledger",
+    "description": "Immutable ledger entries for accounting and audit"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "payment": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::payment.payment",
+      "inversedBy": "ledger_entries"
+    },
+    "entry_type": {
+      "type": "enumeration",
+      "enum": ["capture", "refund", "fee", "adjustment"],
+      "required": true
+    },
+    "amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "currency": {
+      "type": "string",
+      "required": true,
+      "maxLength": 3,
+      "minLength": 3
+    },
+    "metadata": {
+      "type": "json"
+    }
+  }
+}

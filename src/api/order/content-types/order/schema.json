@@ -77,6 +77,20 @@
       "relation": "oneToMany",
       "target": "api::order-event.order-event",
       "mappedBy": "order"
+    },
+    "payment_status": {
+      "type": "enumeration",
+      "enum": ["pending", "authorized", "paid", "partially_refunded", "refunded", "failed"],
+      "default": "pending"
+    },
+    "payment_reference": {
+      "type": "string"
+    },
+    "payments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payment.payment",
+      "mappedBy": "order"
     }
   }
 }

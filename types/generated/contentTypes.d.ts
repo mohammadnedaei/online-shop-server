@@ -1015,6 +1015,19 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
     paid_at: Schema.Attribute.DateTime;
+    payment_reference: Schema.Attribute.String;
+    payment_status: Schema.Attribute.Enumeration<
+      [
+        'pending',
+        'authorized',
+        'paid',
+        'partially_refunded',
+        'refunded',
+        'failed',
+      ]
+    > &
+      Schema.Attribute.DefaultTo<'pending'>;
+    payments: Schema.Attribute.Relation<'oneToMany', 'api::payment.payment'>;
     placed_at: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
     shipping_address: Schema.Attribute.JSON;
@@ -1033,6 +1046,181 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'pending'>;
     totals: Schema.Attribute.JSON & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPaymentLedgerPaymentLedger
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'payment_ledger';
+  info: {
+    description: 'Immutable ledger entries for accounting and audit';
+    displayName: 'Payment Ledger';
+    pluralName: 'payment-ledgers';
+    singularName: 'payment-ledger';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    amount: Schema.Attribute.Decimal & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    currency: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3;
+        minLength: 3;
+      }>;
+    entry_type: Schema.Attribute.Enumeration<
+      ['capture', 'refund', 'fee', 'adjustment']
+    > &
+      Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::payment-ledger.payment-ledger'
+    > &
+      Schema.Attribute.Private;
+    metadata: Schema.Attribute.JSON;
+    payment: Schema.Attribute.Relation<'manyToOne', 'api::payment.payment'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPaymentMethodPaymentMethod
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'payment_methods';
+  info: {
+    description: 'Local registry of Stripe PaymentMethod tokens for saved cards';
+    displayName: 'Payment Method';
+    pluralName: 'payment-methods';
+    singularName: 'payment-method';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    billing_details: Schema.Attribute.JSON;
+    buyer_id: Schema.Attribute.String;
+    card_brand: Schema.Attribute.String;
+    card_exp_month: Schema.Attribute.Integer;
+    card_exp_year: Schema.Attribute.Integer;
+    card_last4: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    is_default: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::payment-method.payment-method'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    stripe_customer: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::stripe-customer.stripe-customer'
+    >;
+    stripe_payment_method_id: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    type: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPaymentPayment extends Struct.CollectionTypeSchema {
+  collectionName: 'payments';
+  info: {
+    description: 'Payment records with Stripe integration';
+    displayName: 'Payment';
+    pluralName: 'payments';
+    singularName: 'payment';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    amount: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    authorized_at: Schema.Attribute.DateTime;
+    captured_at: Schema.Attribute.DateTime;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    currency: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3;
+        minLength: 3;
+      }>;
+    failed_at: Schema.Attribute.DateTime;
+    fees: Schema.Attribute.JSON;
+    idempotency_key: Schema.Attribute.String & Schema.Attribute.Unique;
+    ledger_entries: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::payment-ledger.payment-ledger'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::payment.payment'
+    > &
+      Schema.Attribute.Private;
+    metadata: Schema.Attribute.JSON;
+    order: Schema.Attribute.Relation<'manyToOne', 'api::order.order'>;
+    payment_provider: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'stripe'>;
+    provider_payment_method_id: Schema.Attribute.String;
+    provider_response: Schema.Attribute.JSON;
+    publishedAt: Schema.Attribute.DateTime;
+    reconciled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    refund_total: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    refunds: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::stripe-refund.stripe-refund'
+    >;
+    status: Schema.Attribute.Enumeration<
+      [
+        'requires_payment_method',
+        'requires_confirmation',
+        'requires_action',
+        'processing',
+        'succeeded',
+        'requires_capture',
+        'canceled',
+        'failed',
+      ]
+    > &
+      Schema.Attribute.Required;
+    stripe_charge_id: Schema.Attribute.String;
+    stripe_customer_id: Schema.Attribute.String;
+    stripe_invoice_id: Schema.Attribute.String;
+    stripe_payment_intent_id: Schema.Attribute.String;
+    stripe_setup_intent_id: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1651,6 +1839,129 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiStripeCustomerStripeCustomer
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'stripe_customers';
+  info: {
+    description: 'Stripe customer mapping and payment method references';
+    displayName: 'Stripe Customer';
+    pluralName: 'stripe-customers';
+    singularName: 'stripe-customer';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    buyer_id: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    default_payment_method_id: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::stripe-customer.stripe-customer'
+    > &
+      Schema.Attribute.Private;
+    metadata: Schema.Attribute.JSON;
+    payment_methods: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::payment-method.payment-method'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    stripe_customer_id: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiStripeEventStripeEvent extends Struct.CollectionTypeSchema {
+  collectionName: 'stripe_events';
+  info: {
+    description: 'Raw webhook payloads with verification status';
+    displayName: 'Stripe Event';
+    pluralName: 'stripe-events';
+    singularName: 'stripe-event';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::stripe-event.stripe-event'
+    > &
+      Schema.Attribute.Private;
+    payload: Schema.Attribute.JSON & Schema.Attribute.Required;
+    processed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    processed_at: Schema.Attribute.DateTime;
+    publishedAt: Schema.Attribute.DateTime;
+    received_at: Schema.Attribute.DateTime;
+    stripe_event_id: Schema.Attribute.String & Schema.Attribute.Unique;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    verified: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface ApiStripeRefundStripeRefund
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'stripe_refunds';
+  info: {
+    description: 'Mirror Stripe refunds for reconciliation';
+    displayName: 'Stripe Refund';
+    pluralName: 'stripe-refunds';
+    singularName: 'stripe-refund';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    amount: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    currency: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3;
+        minLength: 3;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::stripe-refund.stripe-refund'
+    > &
+      Schema.Attribute.Private;
+    payment: Schema.Attribute.Relation<'manyToOne', 'api::payment.payment'>;
+    provider_response: Schema.Attribute.JSON;
+    publishedAt: Schema.Attribute.DateTime;
+    status: Schema.Attribute.Enumeration<['pending', 'succeeded', 'failed']> &
+      Schema.Attribute.Required;
+    stripe_refund_id: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface PluginContentReleasesRelease
   extends Struct.CollectionTypeSchema {
   collectionName: 'strapi_releases';
@@ -2175,6 +2486,9 @@ declare module '@strapi/strapi' {
       'api::order-event.order-event': ApiOrderEventOrderEvent;
       'api::order-item.order-item': ApiOrderItemOrderItem;
       'api::order.order': ApiOrderOrder;
+      'api::payment-ledger.payment-ledger': ApiPaymentLedgerPaymentLedger;
+      'api::payment-method.payment-method': ApiPaymentMethodPaymentMethod;
+      'api::payment.payment': ApiPaymentPayment;
       'api::product-attribute-value.product-attribute-value': ApiProductAttributeValueProductAttributeValue;
       'api::product-bundle.product-bundle': ApiProductBundleProductBundle;
       'api::product-category.product-category': ApiProductCategoryProductCategory;
@@ -2186,6 +2500,9 @@ declare module '@strapi/strapi' {
       'api::product-review.product-review': ApiProductReviewProductReview;
       'api::product-variant.product-variant': ApiProductVariantProductVariant;
       'api::product.product': ApiProductProduct;
+      'api::stripe-customer.stripe-customer': ApiStripeCustomerStripeCustomer;
+      'api::stripe-event.stripe-event': ApiStripeEventStripeEvent;
+      'api::stripe-refund.stripe-refund': ApiStripeRefundStripeRefund;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

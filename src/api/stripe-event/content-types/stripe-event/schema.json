@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stripe_events",
+  "info": {
+    "singularName": "stripe-event",
+    "pluralName": "stripe-events",
+    "displayName": "Stripe Event",
+    "description": "Raw webhook payloads with verification status"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "stripe_event_id": {
+      "type": "string",
+      "unique": true
+    },
+    "payload": {
+      "type": "json",
+      "required": true
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "processed": {
+      "type": "boolean",
+      "default": false
+    },
+    "processed_at": {
+      "type": "datetime"
+    },
+    "received_at": {
+      "type": "datetime"
+    }
+  }
+}

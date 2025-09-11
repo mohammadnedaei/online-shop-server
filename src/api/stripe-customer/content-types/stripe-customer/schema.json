@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stripe_customers",
+  "info": {
+    "singularName": "stripe-customer",
+    "pluralName": "stripe-customers",
+    "displayName": "Stripe Customer",
+    "description": "Stripe customer mapping and payment method references"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "buyer_id": {
+      "type": "string",
+      "required": false
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "default_payment_method_id": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "json"
+    },
+    "payment_methods": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payment-method.payment-method",
+      "mappedBy": "stripe_customer"
+    }
+  }
+}

@@ -767,7 +767,13 @@ async function setProductPermissions(strapi: Strapi) {
     'inventory-reservation': ['find', 'findOne'],
     'order': ['find', 'findOne', 'create', 'update'],
     'order-item': ['find', 'findOne'],
-    'order-event': ['find', 'findOne']
+    'order-event': ['find', 'findOne'],
+    'payment': ['find', 'findOne', 'create', 'update'],
+    'stripe-customer': ['find', 'findOne', 'create', 'update'],
+    'payment-method': ['find', 'findOne', 'create', 'update', 'delete'],
+    'stripe-event': ['find', 'findOne'],
+    'stripe-refund': ['find', 'findOne'],
+    'payment-ledger': ['find', 'findOne']
   };
 
   const permissionsToCreate = [];

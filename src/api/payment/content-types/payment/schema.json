@@ -1,0 +1,104 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payments",
+  "info": {
+    "singularName": "payment",
+    "pluralName": "payments",
+    "displayName": "Payment",
+    "description": "Payment records with Stripe integration"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "payments"
+    },
+    "amount": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "currency": {
+      "type": "string",
+      "required": true,
+      "maxLength": 3,
+      "minLength": 3
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["requires_payment_method", "requires_confirmation", "requires_action", "processing", "succeeded", "requires_capture", "canceled", "failed"],
+      "required": true
+    },
+    "payment_provider": {
+      "type": "string",
+      "default": "stripe",
+      "required": true
+    },
+    "stripe_payment_intent_id": {
+      "type": "string"
+    },
+    "stripe_charge_id": {
+      "type": "string"
+    },
+    "stripe_customer_id": {
+      "type": "string"
+    },
+    "stripe_invoice_id": {
+      "type": "string"
+    },
+    "stripe_setup_intent_id": {
+      "type": "string"
+    },
+    "provider_payment_method_id": {
+      "type": "string"
+    },
+    "provider_response": {
+      "type": "json"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "unique": true
+    },
+    "captured_at": {
+      "type": "datetime"
+    },
+    "authorized_at": {
+      "type": "datetime"
+    },
+    "failed_at": {
+      "type": "datetime"
+    },
+    "refund_total": {
+      "type": "decimal",
+      "default": 0,
+      "min": 0
+    },
+    "fees": {
+      "type": "json"
+    },
+    "reconciled": {
+      "type": "boolean",
+      "default": false
+    },
+    "metadata": {
+      "type": "json"
+    },
+    "refunds": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::stripe-refund.stripe-refund",
+      "mappedBy": "payment"
+    },
+    "ledger_entries": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payment-ledger.payment-ledger",
+      "mappedBy": "payment"
+    }
+  }
+}
