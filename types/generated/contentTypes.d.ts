@@ -1239,6 +1239,16 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       'api::product-media.product-media'
     >;
     metadata: Schema.Attribute.JSON;
+    pstatus: Schema.Attribute.Enumeration<
+      ['draft', 'active', 'inactive', 'archived', 'published']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.Configurable &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20;
+        minLength: 1;
+      }> &
+      Schema.Attribute.DefaultTo<'draft'>;
     publishedAt: Schema.Attribute.DateTime;
     questions: Schema.Attribute.Relation<
       'oneToMany',
@@ -1266,11 +1276,6 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       }>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     specifications: Schema.Attribute.Component<'product.specifications', true>;
-    status: Schema.Attribute.Enumeration<
-      ['draft', 'active', 'inactive', 'archived']
-    > &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'draft'>;
     tags: Schema.Attribute.JSON;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;

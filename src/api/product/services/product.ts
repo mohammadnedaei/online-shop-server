@@ -122,5 +122,72 @@ export default factories.createCoreService('api::product.product' as any, ({ str
       allocated: quantity,
       order_id: orderId
     };
+  },
+
+  // Custom method to update product status
+  async updateProductStatus(productId: string, status: string) {
+    if (!['draft', 'active', 'inactive', 'archived', 'published'].includes(status)) {
+      throw new Error('Invalid status value. Must be one of: draft, active, inactive, archived, published');
+    }
+
+    const product = await strapi.documents('api::product.product' as any).findOne({
+      documentId: productId
+    });
+
+    if (!product) {
+      throw new Error('Product not found');
+    }
+
+    // Use direct database update to bypass Strapi validation
+    const db = strapi.db;
+    await db.query('api::product.product').update({
+      where: { id: product.id },
+      data: { status }
+    });
+
+    // Fetch the updated product
+    const updatedProduct = await strapi.documents('api::product.product' as any).findOne({
+      documentId: productId
+    });
+
+    return updatedProduct;
+  },
+
+  // Custom method to get products by status
+  async getProductsByStatus(status: string) {
+    if (!['draft', 'active', 'inactive', 'archived', 'published'].includes(status)) {
+      throw new Error('Invalid status value. Must be one of: draft, active, inactive, archived, published');
+    }
+
+    const products = await strapi.documents('api::product.product' as any).findMany({
+      filters: { status },
+      populate: {
+        variants: {
+          populate: {
+            prices: {
+              filters: {
+                $or: [
+                  { ends_at: { $null: true } },
+                  { ends_at: { $gte: new Date() } }
+                ]
+              }
+            },
+            inventory_levels: true,
+            media: {
+              sort: 'position:asc'
+            }
+          }
+        },
+        media: {
+          sort: 'position:asc'
+        },
+        categories: {
+          filters: { is_active: true },
+          sort: 'position:asc'
+        }
+      }
+    });
+
+    return products;
   }
 }));

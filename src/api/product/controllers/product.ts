@@ -95,7 +95,64 @@ const calculatePriceRange = function(variants) {
   };
 };
 
+// Helper function to map pstatus to status for API responses
+const mapPstatusToStatus = function(item: any) {
+  if (item && typeof item === 'object') {
+    // Map pstatus to status for API responses
+    if (item.pstatus !== undefined) {
+      item.status = item.pstatus;
+      // Keep pstatus for admin panel
+      // item.pstatus = item.pstatus;
+    }
+  }
+  return item;
+};
+
 export default factories.createCoreController('api::product.product' as any, ({ strapi }) => ({
+
+  // Override update method to handle pstatus to status mapping
+  async update(ctx) {
+    try {
+      const { id } = ctx.params;
+      const { data } = ctx.request.body;
+      
+      // Map status to pstatus for database storage
+      if (data.status) {
+        data.pstatus = data.status;
+        // Remove status from data to avoid conflicts
+        delete data.status;
+      }
+      
+      // Ensure pstatus is valid
+      if (data.pstatus && !['draft', 'active', 'inactive', 'archived', 'published'].includes(data.pstatus)) {
+        return ctx.badRequest('Invalid status value');
+      }
+      
+      // Use the default update method
+      return await super.update(ctx);
+    } catch (error) {
+      ctx.throw(500, `Error updating product: ${error.message}`);
+    }
+  },
+
+  // Override create method to handle pstatus to status mapping
+  async create(ctx) {
+    try {
+      const { data } = ctx.request.body;
+      
+      // Map status to pstatus for database storage
+      if (data.status) {
+        data.pstatus = data.status;
+        // Remove status from data to avoid conflicts
+        delete data.status;
+      }
+      
+      // Use the default create method
+      return await super.create(ctx);
+    } catch (error) {
+      ctx.throw(500, `Error creating product: ${error.message}`);
+    }
+  },
   // Override default find method with enhanced population
   async find(ctx) {
     try {
@@ -146,7 +203,12 @@ export default factories.createCoreController('api::product.product' as any, ({ 
       // Add computed fields
       const enrichedEntities = await enrichProductsWithMetrics(entities, this);
       
-      return this.transformResponse(enrichedEntities);
+      // Map pstatus to status for API responses
+      const mappedEntities = Array.isArray(enrichedEntities) 
+        ? enrichedEntities.map(item => mapPstatusToStatus(item))
+        : mapPstatusToStatus(enrichedEntities);
+      
+      return this.transformResponse(mappedEntities);
     } catch (error) {
       ctx.throw(500, `Error fetching products: ${error.message}`);
     }
@@ -254,7 +316,10 @@ export default factories.createCoreController('api::product.product' as any, ({ 
       // Add computed fields
       const enrichedEntity = await enrichProductWithMetrics(entity, this);
       
-      return this.transformResponse(enrichedEntity);
+      // Map pstatus to status for API responses
+      const mappedEntity = mapPstatusToStatus(enrichedEntity);
+      
+      return this.transformResponse(mappedEntity);
     } catch (error) {
       ctx.throw(500, `Error fetching product: ${error.message}`);
     }
@@ -592,6 +657,110 @@ export default factories.createCoreController('api::product.product' as any, ({ 
       return this.transformResponse(relatedProducts);
     } catch (error) {
       ctx.throw(500, `Error fetching related products: ${error.message}`);
+    }
+  },
+
+  // Update product status
+  async updateStatus(ctx) {
+    try {
+      const { id } = ctx.params;
+      const { status } = ctx.request.body;
+      
+      if (!status) {
+        return ctx.badRequest('Status is required');
+      }
+      
+      if (!['draft', 'active', 'inactive', 'archived', 'published'].includes(status)) {
+        return ctx.badRequest('Invalid status value. Must be one of: draft, active, inactive, archived, published');
+      }
+      
+      // Check if ID is a number (database ID) or string (documentId)
+      const isNumericId = /^\d+$/.test(id);
+      
+      let entity;
+      if (isNumericId) {
+        // Use integer ID to find by database ID
+        entity = await strapi.documents('api::product.product' as any).findFirst({
+          filters: { id: parseInt(id) }
+        } as any);
+      } else {
+        // Use documentId (string format)
+        entity = await strapi.documents('api::product.product' as any).findOne({
+          documentId: id
+        } as any);
+      }
+      
+      if (!entity) {
+        return ctx.notFound('Product not found');
+      }
+      
+      // Use direct database update to bypass Strapi validation
+      const db = strapi.db;
+      const result = await db.query('api::product.product').update({
+        where: { id: entity.id },
+        data: { status }
+      });
+      
+      // Fetch the updated entity
+      const updatedEntity = await strapi.documents('api::product.product' as any).findOne({
+        documentId: entity.documentId
+      } as any);
+      
+      return this.transformResponse(updatedEntity);
+    } catch (error) {
+      console.error('Status update error:', error);
+      ctx.throw(500, `Error updating product status: ${error.message}`);
+    }
+  },
+
+  // Get products by status
+  async getByStatus(ctx) {
+    try {
+      const { status } = ctx.query;
+      
+      if (!status) {
+        return ctx.badRequest('Status parameter is required');
+      }
+      
+      if (!['draft', 'active', 'inactive', 'archived', 'published'].includes(status as string)) {
+        return ctx.badRequest('Invalid status value. Must be one of: draft, active, inactive, archived, published');
+      }
+      
+      const entities = await strapi.documents('api::product.product' as any).findMany({
+        filters: { status: status as string },
+        populate: {
+          variants: {
+            populate: {
+              prices: {
+                filters: {
+                  $or: [
+                    { ends_at: { $null: true } },
+                    { ends_at: { $gte: new Date() } }
+                  ]
+                }
+              },
+              inventory_levels: true,
+              media: {
+                sort: 'position:asc'
+              }
+            }
+          },
+          media: {
+            sort: 'position:asc'
+          },
+          categories: {
+            filters: { is_active: true },
+            sort: 'position:asc'
+          }
+        }
+      });
+      
+      // Add computed fields
+      const enrichedEntities = await enrichProductsWithMetrics(entities, this);
+      
+      return this.transformResponse(enrichedEntities);
+    } catch (error) {
+      ctx.throw(500, `Error fetching products by status: ${error.message}`);
     }
   }
 }));

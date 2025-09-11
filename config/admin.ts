@@ -17,4 +17,9 @@ export default ({ env }) => ({
     nps: env.bool('FLAG_NPS', true),
     promoteEE: env.bool('FLAG_PROMOTE_EE', true),
   },
+  contentManager: {
+    preview: {
+      enabled: false // Disable preview to avoid 404 errors with custom status fields
+    }
+  },
 });

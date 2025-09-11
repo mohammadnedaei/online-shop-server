@@ -31,11 +31,17 @@
     "highlights": {
       "type": "json"
     },
-    "status": {
+    "pstatus": {
       "type": "enumeration",
-      "enum": ["draft", "active", "inactive", "archived"],
+      "enum": ["draft", "active", "inactive", "archived", "published"],
       "default": "draft",
-      "required": true
+      "required": true,
+      "configurable": true,
+      "writable": true,
+      "private": false,
+      "minLength": 1,
+      "maxLength": 20,
+      "unique": false
     },
     "visibility": {
       "type": "json"

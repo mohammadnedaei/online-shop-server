@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2025-09-09T18:15:45.899Z"
+    "x-generation-date": "2025-09-11T13:07:52.085Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -12926,13 +12926,14 @@
                       "type": "string"
                     },
                     "highlights": {},
-                    "status": {
+                    "pstatus": {
                       "type": "string",
                       "enum": [
                         "draft",
                         "active",
                         "inactive",
-                        "archived"
+                        "archived",
+                        "published"
                       ]
                     },
                     "visibility": {},
@@ -18174,13 +18175,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
@@ -22031,13 +22033,14 @@
                     "type": "string"
                   },
                   "highlights": {},
-                  "status": {
+                  "pstatus": {
                     "type": "string",
                     "enum": [
                       "draft",
                       "active",
                       "inactive",
-                      "archived"
+                      "archived",
+                      "published"
                     ]
                   },
                   "visibility": {},
@@ -24528,7 +24531,7 @@
             "required": [
               "title",
               "slug",
-              "status"
+              "pstatus"
             ],
             "type": "object",
             "properties": {
@@ -24545,13 +24548,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
@@ -24780,7 +24784,7 @@
         "required": [
           "title",
           "slug",
-          "status"
+          "pstatus"
         ],
         "properties": {
           "id": {
@@ -24802,13 +24806,14 @@
             "type": "string"
           },
           "highlights": {},
-          "status": {
+          "pstatus": {
             "type": "string",
             "enum": [
               "draft",
               "active",
               "inactive",
-              "archived"
+              "archived",
+              "published"
             ]
           },
           "visibility": {},
@@ -24907,13 +24912,14 @@
                       "type": "string"
                     },
                     "highlights": {},
-                    "status": {
+                    "pstatus": {
                       "type": "string",
                       "enum": [
                         "draft",
                         "active",
                         "inactive",
-                        "archived"
+                        "archived",
+                        "published"
                       ]
                     },
                     "visibility": {},
@@ -27656,13 +27662,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
@@ -30391,13 +30398,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
@@ -33924,13 +33932,14 @@
                       "type": "string"
                     },
                     "highlights": {},
-                    "status": {
+                    "pstatus": {
                       "type": "string",
                       "enum": [
                         "draft",
                         "active",
                         "inactive",
-                        "archived"
+                        "archived",
+                        "published"
                       ]
                     },
                     "visibility": {},
@@ -36680,13 +36689,14 @@
                     "type": "string"
                   },
                   "highlights": {},
-                  "status": {
+                  "pstatus": {
                     "type": "string",
                     "enum": [
                       "draft",
                       "active",
                       "inactive",
-                      "archived"
+                      "archived",
+                      "published"
                     ]
                   },
                   "visibility": {},
@@ -39459,13 +39469,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
@@ -41771,13 +41782,14 @@
                     "type": "string"
                   },
                   "highlights": {},
-                  "status": {
+                  "pstatus": {
                     "type": "string",
                     "enum": [
                       "draft",
                       "active",
                       "inactive",
-                      "archived"
+                      "archived",
+                      "published"
                     ]
                   },
                   "visibility": {},
@@ -44487,13 +44499,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
@@ -47224,13 +47237,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
@@ -50005,13 +50019,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
@@ -52879,13 +52894,14 @@
                 "type": "string"
               },
               "highlights": {},
-              "status": {
+              "pstatus": {
                 "type": "string",
                 "enum": [
                   "draft",
                   "active",
                   "inactive",
-                  "archived"
+                  "archived",
+                  "published"
                 ]
               },
               "visibility": {},
