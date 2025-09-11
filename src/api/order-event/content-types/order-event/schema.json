@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "order_events",
+  "info": {
+    "singularName": "order-event",
+    "pluralName": "order-events",
+    "displayName": "Order Event",
+    "description": "Order lifecycle events for tracking and audit"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "events"
+    },
+    "event_type": {
+      "type": "enumeration",
+      "enum": ["created", "paid", "processing", "shipped", "completed", "cancelled", "refunded", "updated"],
+      "required": true
+    },
+    "event_data": {
+      "type": "json"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "text"
+    }
+  }
+}
