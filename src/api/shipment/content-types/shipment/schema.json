@@ -1,0 +1,70 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shipments",
+  "info": {
+    "singularName": "shipment",
+    "pluralName": "shipments",
+    "displayName": "Shipment",
+    "description": "Shipment tracking and delivery management"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "shipment_number": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "ship_from_warehouse": {
+      "type": "string"
+    },
+    "shipping_method": {
+      "type": "json",
+      "required": true
+    },
+    "items": {
+      "type": "json",
+      "required": true
+    },
+    "weight": {
+      "type": "json"
+    },
+    "dimensions": {
+      "type": "json"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "in_transit", "delivered", "returned"],
+      "default": "pending"
+    },
+    "tracking_number": {
+      "type": "string"
+    },
+    "carrier": {
+      "type": "string"
+    },
+    "label_key": {
+      "type": "string"
+    },
+    "shipped_at": {
+      "type": "datetime"
+    },
+    "delivered_at": {
+      "type": "datetime"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "shipments"
+    },
+    "shipping_method_ref": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::shipping-method.shipping-method",
+      "inversedBy": "shipments"
+    }
+  }
+}

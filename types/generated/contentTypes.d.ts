@@ -1030,6 +1030,7 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
     payments: Schema.Attribute.Relation<'oneToMany', 'api::payment.payment'>;
     placed_at: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
+    shipments: Schema.Attribute.Relation<'oneToMany', 'api::shipment.shipment'>;
     shipping_address: Schema.Attribute.JSON;
     shipping_method: Schema.Attribute.JSON;
     status: Schema.Attribute.Enumeration<
@@ -1839,6 +1840,129 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiShipmentShipment extends Struct.CollectionTypeSchema {
+  collectionName: 'shipments';
+  info: {
+    description: 'Shipment tracking and delivery management';
+    displayName: 'Shipment';
+    pluralName: 'shipments';
+    singularName: 'shipment';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    carrier: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    delivered_at: Schema.Attribute.DateTime;
+    dimensions: Schema.Attribute.JSON;
+    items: Schema.Attribute.JSON & Schema.Attribute.Required;
+    label_key: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::shipment.shipment'
+    > &
+      Schema.Attribute.Private;
+    order: Schema.Attribute.Relation<'manyToOne', 'api::order.order'>;
+    publishedAt: Schema.Attribute.DateTime;
+    ship_from_warehouse: Schema.Attribute.String;
+    shipment_number: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    shipped_at: Schema.Attribute.DateTime;
+    shipping_method: Schema.Attribute.JSON & Schema.Attribute.Required;
+    shipping_method_ref: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::shipping-method.shipping-method'
+    >;
+    status: Schema.Attribute.Enumeration<
+      ['pending', 'in_transit', 'delivered', 'returned']
+    > &
+      Schema.Attribute.DefaultTo<'pending'>;
+    tracking_number: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    weight: Schema.Attribute.JSON;
+  };
+}
+
+export interface ApiShippingMethodShippingMethod
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'shipping_methods';
+  info: {
+    description: 'Shipping methods configuration with zones and pricing';
+    displayName: 'Shipping Method';
+    pluralName: 'shipping-methods';
+    singularName: 'shipping-method';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    code: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    config: Schema.Attribute.JSON & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    is_active: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::shipping-method.shipping-method'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    shipments: Schema.Attribute.Relation<'oneToMany', 'api::shipment.shipment'>;
+    type: Schema.Attribute.Enumeration<['flat', 'table', 'carrier_rate']> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    zones: Schema.Attribute.JSON & Schema.Attribute.Required;
+  };
+}
+
+export interface ApiShippingRatesCacheShippingRatesCache
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'shipping_rates_cache';
+  info: {
+    description: 'Cached shipping rates for performance optimization';
+    displayName: 'Shipping Rates Cache';
+    pluralName: 'shipping-rates-caches';
+    singularName: 'shipping-rates-cache';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    expires_at: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    key: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::shipping-rates-cache.shipping-rates-cache'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    response: Schema.Attribute.JSON & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiStripeCustomerStripeCustomer
   extends Struct.CollectionTypeSchema {
   collectionName: 'stripe_customers';
@@ -2500,6 +2624,9 @@ declare module '@strapi/strapi' {
       'api::product-review.product-review': ApiProductReviewProductReview;
       'api::product-variant.product-variant': ApiProductVariantProductVariant;
       'api::product.product': ApiProductProduct;
+      'api::shipment.shipment': ApiShipmentShipment;
+      'api::shipping-method.shipping-method': ApiShippingMethodShippingMethod;
+      'api::shipping-rates-cache.shipping-rates-cache': ApiShippingRatesCacheShippingRatesCache;
       'api::stripe-customer.stripe-customer': ApiStripeCustomerStripeCustomer;
       'api::stripe-event.stripe-event': ApiStripeEventStripeEvent;
       'api::stripe-refund.stripe-refund': ApiStripeRefundStripeRefund;

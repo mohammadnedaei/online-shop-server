@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shipping_rates_cache",
+  "info": {
+    "singularName": "shipping-rates-cache",
+    "pluralName": "shipping-rates-caches",
+    "displayName": "Shipping Rates Cache",
+    "description": "Cached shipping rates for performance optimization"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "response": {
+      "type": "json",
+      "required": true
+    },
+    "expires_at": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

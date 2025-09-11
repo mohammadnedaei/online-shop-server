@@ -91,6 +91,12 @@
       "relation": "oneToMany",
       "target": "api::payment.payment",
       "mappedBy": "order"
+    },
+    "shipments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::shipment.shipment",
+      "mappedBy": "order"
     }
   }
 }

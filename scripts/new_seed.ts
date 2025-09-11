@@ -773,7 +773,10 @@ async function setProductPermissions(strapi: Strapi) {
     'payment-method': ['find', 'findOne', 'create', 'update', 'delete'],
     'stripe-event': ['find', 'findOne'],
     'stripe-refund': ['find', 'findOne'],
-    'payment-ledger': ['find', 'findOne']
+    'payment-ledger': ['find', 'findOne'],
+    'shipping-method': ['find', 'findOne'],
+    'shipment': ['find', 'findOne', 'create', 'update'],
+    'shipping-rates-cache': ['find', 'findOne', 'create', 'update', 'delete']
   };
 
   const permissionsToCreate = [];
